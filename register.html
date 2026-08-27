@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Register</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* ── Animated Background Blobs ── */
+        .bg-blob {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.35;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .bg-blob.one {
+            width: 500px; height: 500px;
+            background: #a78bfa;
+            top: -150px; left: -120px;
+            animation: blobFloat1 12s ease-in-out infinite alternate;
+        }
+        .bg-blob.two {
+            width: 400px; height: 400px;
+            background: #f472b6;
+            bottom: -100px; right: -80px;
+            animation: blobFloat2 14s ease-in-out infinite alternate;
+        }
+        .bg-blob.three {
+            width: 300px; height: 300px;
+            background: #38bdf8;
+            top: 50%; left: 60%;
+            animation: blobFloat3 10s ease-in-out infinite alternate;
+        }
+        @keyframes blobFloat1 {
+            0%   { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(80px, 60px) scale(1.15); }
+        }
+        @keyframes blobFloat2 {
+            0%   { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(-60px, -80px) scale(1.2); }
+        }
+        @keyframes blobFloat3 {
+            0%   { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(-40px, 40px) scale(0.9); }
+        }
+
+        /* ── Floating Particles ── */
+        .particles {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .particle {
+            position: absolute;
+            width: 6px; height: 6px;
+            background: rgba(255,255,255,0.25);
+            border-radius: 50%;
+            animation: particleRise linear infinite;
+        }
+        @keyframes particleRise {
+            0%   { transform: translateY(100vh) scale(0); opacity: 0; }
+            10%  { opacity: 1; }
+            90%  { opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+        }
+
+        /* ── Card ── */
+        .register-card {
+            width: 100%;
+            max-width: 430px;
+            background: rgba(255, 255, 255, 0.82);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            padding: 40px 35px 35px;
+            border-radius: 24px;
+            box-shadow:
+                0 25px 60px rgba(0, 0, 0, 0.18),
+                0 0 0 1px rgba(255,255,255,0.35) inset;
+            z-index: 1;
+            position: relative;
+            animation: cardEnter 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+        @keyframes cardEnter {
+            0%   { opacity: 0; transform: translateY(40px) scale(0.96); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* ── Header ── */
+        .register-header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .register-header .icon {
+            width: 72px; height: 72px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 16px;
+            font-size: 30px;
+            box-shadow: 0 8px 28px rgba(102, 126, 234, 0.45);
+            animation: iconPulse 3s ease-in-out infinite;
+            position: relative;
+        }
+        .register-header .icon::after {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 50%;
+            border: 2px solid rgba(102, 126, 234, 0.3);
+            animation: iconRing 3s ease-in-out infinite;
+        }
+        @keyframes iconPulse {
+            0%, 100% { transform: scale(1); }
+            50%      { transform: scale(1.06); }
+        }
+        @keyframes iconRing {
+            0%, 100% { transform: scale(1); opacity: 0.6; }
+            50%      { transform: scale(1.15); opacity: 0; }
+        }
+
+        .register-header h2 {
+            color: #1e1b4b;
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 6px;
+            letter-spacing: -0.5px;
+        }
+
+        .register-header p {
+            color: #8b8da3;
+            font-size: 14px;
+            font-weight: 400;
+        }
+
+        /* ── Form Group ── */
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 7px;
+            color: #374151;
+            font-weight: 700;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 14px 16px 14px 46px;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            font-size: 15px;
+            font-family: inherit;
+            outline: none;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            background: rgba(255,255,255,0.7);
+            color: #1f2937;
+        }
+
+        .form-group input:focus {
+            border-color: #667eea;
+            background: #fff;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.12), 0 4px 16px rgba(102, 126, 234, 0.08);
+        }
+
+        .form-group input::placeholder {
+            color: #b0b3c5;
+            font-weight: 400;
+        }
+
+        /* ── Input Icons (decorative only) ── */
+        .form-group .input-icon {
+            position: absolute;
+            left: 15px;
+            bottom: 15px;
+            font-size: 17px;
+            opacity: 0.4;
+            pointer-events: none;
+            transition: opacity 0.3s, color 0.3s;
+            color: #667eea;
+        }
+        .form-group input:focus ~ .input-icon {
+            opacity: 0.85;
+        }
+
+        /* ── Toggle Password ── */
+        .toggle-pw {
+            position: absolute;
+            right: 14px;
+            bottom: 13px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 18px;
+            opacity: 0.4;
+            transition: opacity 0.3s;
+            padding: 2px;
+            color: #374151;
+            line-height: 1;
+        }
+        .toggle-pw:hover { opacity: 0.9; }
+
+        /* ── Button ── */
+        .register-button {
+            width: 100%;
+            border: none;
+            padding: 15px;
+            margin-top: 10px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            font-size: 16px;
+            font-weight: 700;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            letter-spacing: 0.3px;
+        }
+        .register-button::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255,255,255,0.2), transparent);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .register-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 32px rgba(102, 126, 234, 0.4);
+        }
+        .register-button:hover::before { opacity: 1; }
+        .register-button:active {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 16px rgba(102, 126, 234, 0.3);
+        }
+
+        /* ── Shimmer on button ── */
+        .register-button::after {
+            content: '';
+            position: absolute;
+            top: -50%; left: -60%;
+            width: 40%; height: 200%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+            transform: skewX(-20deg);
+            animation: btnShimmer 4s ease-in-out infinite;
+        }
+        @keyframes btnShimmer {
+            0%, 75%, 100% { left: -60%; }
+            50%           { left: 120%; }
+        }
+
+        /* ── Login Text ── */
+        .login-text {
+            text-align: center;
+            margin-top: 24px;
+            font-size: 14px;
+            color: #8b8da3;
+        }
+        .login-text a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 700;
+            position: relative;
+            transition: color 0.3s;
+        }
+        .login-text a::after {
+            content: '';
+            position: absolute;
+            left: 0; bottom: -2px;
+            width: 0; height: 2px;
+            background: #764ba2;
+            border-radius: 2px;
+            transition: width 0.3s;
+        }
+        .login-text a:hover { color: #764ba2; }
+        .login-text a:hover::after { width: 100%; }
+
+        /* ── Stagger animation for form groups ── */
+        .form-group:nth-child(1) { animation: fieldSlide 0.5s 0.15s cubic-bezier(0.16,1,0.3,1) both; }
+        .form-group:nth-child(2) { animation: fieldSlide 0.5s 0.25s cubic-bezier(0.16,1,0.3,1) both; }
+        .form-group:nth-child(3) { animation: fieldSlide 0.5s 0.35s cubic-bezier(0.16,1,0.3,1) both; }
+        .form-group:nth-child(4) { animation: fieldSlide 0.5s 0.45s cubic-bezier(0.16,1,0.3,1) both; }
+        @keyframes fieldSlide {
+            0%   { opacity: 0; transform: translateY(16px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        form {
+            animation: formFade 0.5s 0.1s both;
+        }
+        @keyframes formFade {
+            0%   { opacity: 0; }
+            100% { opacity: 1; }
+        }
+
+        .login-text {
+            animation: fieldSlide 0.5s 0.6s cubic-bezier(0.16,1,0.3,1) both;
+        }
+
+        /* ── Responsive ── */
+        @media (max-width: 480px) {
+            .register-card {
+                padding: 30px 22px 26px;
+                border-radius: 20px;
+            }
+            .register-header h2 { font-size: 24px; }
+            .form-group input { padding-left: 42px; font-size: 14px; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Background Decorations -->
+    <div class="bg-blob one"></div>
+    <div class="bg-blob two"></div>
+    <div class="bg-blob three"></div>
+    <div class="particles" id="particles"></div>
+
+    <div class="register-card">
+
+        <div class="register-header">
+
+            <div class="icon">
+                👤
+            </div>
+
+            <h2>Buat Akun</h2>
+
+            <p>Silakan isi data untuk membuat akun baru</p>
+
+        </div>
+
+        <form action="register.php" method="POST">
+
+            <div class="form-group">
+                <label for="nama">Nama</label>
+                <input
+                    type="text"
+                    id="nama"
+                    name="nama"
+                    placeholder="Masukkan nama lengkap"
+                    required
+                >
+                <span class="input-icon">✦</span>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="contoh@email.com"
+                    required
+                >
+                <span class="input-icon">✉</span>
+            </div>
+
+            <div class="form-group">
+                <label for="no_hp">Nomor WhatsApp</label>
+                <input
+                    type="text"
+                    id="no_hp"
+                    name="no_hp"
+                    placeholder="08xxxxxxxxxx"
+                    required
+                >
+                <span class="input-icon">☎</span>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Masukkan password"
+                    required
+                >
+                <span class="input-icon">🔒</span>
+                <button type="button" class="toggle-pw" onclick="togglePw()" aria-label="Toggle password visibility">👁</button>
+            </div>
+
+            <button type="submit" class="register-button">
+                Register
+            </button>
+
+        </form>
+
+       
+    </div>
+
+    <script>
+        /* ── Toggle Password ── */
+        function togglePw() {
+            const pw = document.getElementById('password');
+            const btn = document.querySelector('.toggle-pw');
+            if (pw.type === 'password') {
+                pw.type = 'text';
+                btn.textContent = '🙈';
+            } else {
+                pw.type = 'password';
+                btn.textContent = '👁';
+            }
+        }
+
+        /* ── Generate Particles ── */
+        (function () {
+            const container = document.getElementById('particles');
+            const count = 30;
+            for (let i = 0; i < count; i++) {
+                const p = document.createElement('div');
+                p.className = 'particle';
+                const size = Math.random() * 5 + 3;
+                p.style.width = size + 'px';
+                p.style.height = size + 'px';
+                p.style.left = Math.random() * 100 + '%';
+                p.style.animationDuration = (Math.random() * 8 + 7) + 's';
+                p.style.animationDelay = (Math.random() * 10) + 's';
+                p.style.opacity = Math.random() * 0.3 + 0.1;
+                container.appendChild(p);
+            }
+        })();
+    </script>
+
+</body>
+</html>
